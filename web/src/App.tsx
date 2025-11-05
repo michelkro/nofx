@@ -226,27 +226,19 @@ function App() {
           onLogout={logout}
           isAdminMode={systemConfig?.admin_mode}
           onPageChange={(page) => {
-            console.log('Competition page onPageChange called with:', page);
-            console.log('Current route:', route, 'Current page:', currentPage);
-            
             if (page === 'competition') {
-              console.log('Navigating to competition');
               window.history.pushState({}, '', '/competition');
               setRoute('/competition');
               setCurrentPage('competition');
             } else if (page === 'traders') {
-              console.log('Navigating to traders');
               window.history.pushState({}, '', '/traders');
               setRoute('/traders');
               setCurrentPage('traders');
             } else if (page === 'trader') {
-              console.log('Navigating to trader/dashboard');
               window.history.pushState({}, '', '/dashboard');
               setRoute('/dashboard');
               setCurrentPage('trader');
             }
-            
-            console.log('After navigation - route:', route, 'currentPage:', currentPage);
           }}
         />
         <main className="max-w-[1920px] mx-auto px-6 py-6 pt-24">
@@ -278,8 +270,6 @@ function App() {
         onLogout={logout}
         isAdminMode={systemConfig?.admin_mode}
         onPageChange={(page) => {
-          console.log('Main app onPageChange called with:', page);
-          
           if (page === 'competition') {
             window.history.pushState({}, '', '/competition');
             setRoute('/competition');

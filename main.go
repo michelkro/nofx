@@ -310,8 +310,12 @@ func main() {
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, os.Interrupt, syscall.SIGTERM)
 
-	// TODO: 启动数据库中配置为运行状态的交易员
-	// traderManager.StartAll()
+	// 交易员启动说明：
+	// - 交易员已加载到内存中，可通过Web界面或API进行启动/停止
+	// - 数据库中标记为is_running=true的交易员不会自动启动
+	// - 这是设计上的选择，以防止意外启动可能消耗资金的交易员
+	// - 用户需要通过Web界面手动启动所需的交易员
+	log.Printf("ℹ️  交易员已加载到内存，请通过Web界面启动所需的交易员")
 
 	// 等待退出信号
 	<-sigChan
