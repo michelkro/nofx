@@ -68,7 +68,7 @@ export interface DecisionRecord {
   cot_trace: string;
   decision_json: string;
   account_state: AccountSnapshot;
-  positions: any[];
+  positions: Position[];
   candidate_coins: string[];
   decisions: DecisionAction[];
   execution_log: string[];
